@@ -1,0 +1,220 @@
+/* ===== 1. متغيرات الألوان (لمسة إبداع: CSS Variables) ===== */
+:root {
+  --brown: #5C3D2E;
+  --gold: #E0A96D;
+  --cream: #FDF6EC;
+  --olive: #6B8E4E;
+  --radius: 12px;
+}
+
+/* ===== 2. إعدادات عامة ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  background-color: var(--cream);
+  color: var(--brown);
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;   /* الصورة ما بتطلع أعرض من مكانها */
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== 3. الهيدر بـ Flexbox ===== */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--brown);
+  color: var(--cream);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: var(--gold);
+  color: var(--brown);
+}
+
+/* ===== 4. الأقسام ===== */
+main section {
+  padding: 3rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  margin-bottom: 1rem;
+}
+
+h2 {
+  text-align: center;
+  color: var(--olive);
+}
+
+.hero,
+.page-title {
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.8rem;
+  background-color: var(--gold);
+  color: var(--brown);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background-color: var(--olive);
+  color: var(--cream);
+}
+
+/* ===== 5. الكروت بـ CSS Grid ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: white;
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;   /* بتقص الصورة بدل ما تمطها */
+  border-radius: var(--radius);
+  margin-bottom: 0.8rem;
+}
+
+.price {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: bold;
+  color: var(--olive);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  list-style: none;
+  text-align: center;
+}
+
+.features li {
+  background-color: white;
+  padding: 1rem;
+  border-radius: var(--radius);
+}
+
+/* ===== 6. صفحة التواصل ===== */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+}
+
+.order-form input,
+.order-form textarea {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+  outline: 2px solid var(--gold);
+}
+
+.info p {
+  margin-bottom: 0.5rem;
+}
+
+/* ===== 7. الفوتر ===== */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: var(--brown);
+  color: var(--cream);
+}
+
+/* ===== 8. التجاوب مع الجوال (768px أو أقل) ===== */
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .cards,
+  .features,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+}
